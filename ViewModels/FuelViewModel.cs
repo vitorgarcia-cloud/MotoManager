@@ -239,19 +239,19 @@ public partial class FuelViewModel : BaseViewModel,
     {
         if (SelectedMotorcycle is null)
         {
-            await Shell.Current.DisplayAlert("Atenção", "Selecione uma moto.", "OK");
+            await Shell.Current.DisplayAlertAsync("Atenção", "Selecione uma moto.", "OK");
             return;
         }
 
         if (!TryParseFlexibleDecimal(RefillTotalPaidInput, out var totalPaid) || totalPaid <= 0m)
         {
-            await Shell.Current.DisplayAlert("Valor Inválido", "Informe o valor total pago no posto.", "OK");
+            await Shell.Current.DisplayAlertAsync("Valor Inválido", "Informe o valor total pago no posto.", "OK");
             return;
         }
 
         if (!TryParseFlexibleDecimal(RefillPricePerLiterInput, out var pricePerLiter) || pricePerLiter <= 0m)
         {
-            await Shell.Current.DisplayAlert("Preço/L Inválido", "Informe o preço por litro pago.", "OK");
+            await Shell.Current.DisplayAlertAsync("Preço/L Inválido", "Informe o preço por litro pago.", "OK");
             return;
         }
 
@@ -288,7 +288,7 @@ public partial class FuelViewModel : BaseViewModel,
     {
         if (refill is null) return;
 
-        var confirm = await Shell.Current.DisplayAlert(
+        var confirm = await Shell.Current.DisplayAlertAsync(
             "Excluir Abastecimento",
             $"Remover abastecimento de {refill.TotalPaid:C2} em {refill.Date:dd/MM/yyyy}?",
             "Excluir",

@@ -16,7 +16,7 @@ public class MainActivity : MauiAppCompatActivity
     {
         base.OnCreate(savedInstanceState);
 
-        if (Window is not null)
+        if (Window is not null && !OperatingSystem.IsAndroidVersionAtLeast(35))
         {
             var darkBg = Android.Graphics.Color.ParseColor("#0E1116");
             Window.SetStatusBarColor(darkBg);

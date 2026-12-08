@@ -123,7 +123,7 @@ public partial class TipsViewModel : BaseViewModel,
     {
         if (!TryParseFlexibleDecimal(AmountInput, out var amount) || amount <= 0m)
         {
-            await Shell.Current.DisplayAlert("Valor Inválido", "Informe um valor de gorjeta maior que zero.", "OK");
+            await Shell.Current.DisplayAlertAsync("Valor Inválido", "Informe um valor de gorjeta maior que zero.", "OK");
             return;
         }
 
@@ -162,7 +162,7 @@ public partial class TipsViewModel : BaseViewModel,
     {
         if (tip is null) return;
 
-        var confirm = await Shell.Current.DisplayAlert(
+        var confirm = await Shell.Current.DisplayAlertAsync(
             "Excluir Gorjeta",
             $"Remover gorjeta de {tip.Amount:C2} ({tip.PaymentMethod})?",
             "Excluir",

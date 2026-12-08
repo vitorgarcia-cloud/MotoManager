@@ -234,7 +234,7 @@ public partial class DashboardViewModel : BaseViewModel,
                     _suppressMonitoringChange = false;
                     _settings.IsMonitoringEnabled = false;
 
-                    var openSettings = await Shell.Current.DisplayAlert(
+                    var openSettings = await Shell.Current.DisplayAlertAsync(
                         "Permissões Necessárias",
                         "Para ler ofertas na tela e exibir o card flutuante, ative as permissões de Acessibilidade e Sobreposição na aba Ajustes.",
                         "Ir para Ajustes",

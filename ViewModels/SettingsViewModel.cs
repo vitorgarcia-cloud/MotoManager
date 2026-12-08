@@ -145,13 +145,13 @@ public partial class SettingsViewModel : BaseViewModel
     {
         if (string.IsNullOrWhiteSpace(MotoNameInput))
         {
-            await Shell.Current.DisplayAlert("Nome Obrigatório", "Informe o modelo/nome da moto.", "OK");
+            await Shell.Current.DisplayAlertAsync("Nome Obrigatório", "Informe o modelo/nome da moto.", "OK");
             return;
         }
 
         if (!TryParseFlexibleDouble(MotoAvgKmPerLiterInput, out var avgKm) || avgKm <= 0d)
         {
-            await Shell.Current.DisplayAlert("Consumo Inválido", "Informe o consumo médio em km/L (ex.: 38).", "OK");
+            await Shell.Current.DisplayAlertAsync("Consumo Inválido", "Informe o consumo médio em km/L (ex.: 38).", "OK");
             return;
         }
 
@@ -198,11 +198,11 @@ public partial class SettingsViewModel : BaseViewModel
 
         if (Motorcycles.Count <= 1)
         {
-            await Shell.Current.DisplayAlert("Atenção", "É necessário manter pelo menos uma moto cadastrada.", "OK");
+            await Shell.Current.DisplayAlertAsync("Atenção", "É necessário manter pelo menos uma moto cadastrada.", "OK");
             return;
         }
 
-        var confirm = await Shell.Current.DisplayAlert(
+        var confirm = await Shell.Current.DisplayAlertAsync(
             "Excluir Moto",
             $"Remover {moto.DisplayName}?",
             "Excluir",
@@ -223,13 +223,13 @@ public partial class SettingsViewModel : BaseViewModel
             || !TryParseFlexibleDecimal(MinRevenuePerHourInput, out var minHour)
             || !TryParseFlexibleDecimal(IdealRevenuePerHourInput, out var idealHour))
         {
-            await Shell.Current.DisplayAlert("Valores Inválidos", "Verifique os valores numéricos informados nas metas.", "OK");
+            await Shell.Current.DisplayAlertAsync("Valores Inválidos", "Verifique os valores numéricos informados nas metas.", "OK");
             return;
         }
 
         if (minKm <= 0m || idealKm < minKm || minHour <= 0m || idealHour < minHour)
         {
-            await Shell.Current.DisplayAlert(
+            await Shell.Current.DisplayAlertAsync(
                 "Metas Inconsistentes",
                 "A meta ótima deve ser maior ou igual à meta mínima.",
                 "OK");
@@ -245,7 +245,7 @@ public partial class SettingsViewModel : BaseViewModel
         });
 
         WeakReferenceMessenger.Default.Send(new DataChangedMessage("GoalsSaved"));
-        await Shell.Current.DisplayAlert("Salvo", "Metas do Semáforo atualizadas.", "OK");
+        await Shell.Current.DisplayAlertAsync("Salvo", "Metas do Semáforo atualizadas.", "OK");
     }
 
     [RelayCommand]

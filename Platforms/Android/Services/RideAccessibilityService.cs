@@ -4,6 +4,7 @@ using Android.Runtime;
 using Android.Views.Accessibility;
 using MotoManager.Services;
 using MotoManager.Services.Parsers;
+using MotoOverlayService = MotoManager.Platforms.Android.Services.OverlayService;
 
 namespace MotoManager.Platforms.Android.Services;
 
@@ -96,13 +97,13 @@ public class RideAccessibilityService : AccessibilityService
             return;
         }
 
-        var intent = new Intent(this, typeof(OverlayService));
-        intent.SetAction(OverlayService.ActionShowOffer);
-        intent.PutExtra(OverlayService.ExtraAppSource, offer.AppSource);
-        intent.PutExtra(OverlayService.ExtraAmount, (double)offer.Amount);
-        intent.PutExtra(OverlayService.ExtraPickupKm, offer.PickupDistanceKm);
-        intent.PutExtra(OverlayService.ExtraTripKm, offer.TripDistanceKm);
-        intent.PutExtra(OverlayService.ExtraMinutes, offer.EstimatedMinutes);
+        var intent = new Intent(this, typeof(MotoOverlayService));
+        intent.SetAction(MotoOverlayService.ActionShowOffer);
+        intent.PutExtra(MotoOverlayService.ExtraAppSource, offer.AppSource);
+        intent.PutExtra(MotoOverlayService.ExtraAmount, (double)offer.Amount);
+        intent.PutExtra(MotoOverlayService.ExtraPickupKm, offer.PickupDistanceKm);
+        intent.PutExtra(MotoOverlayService.ExtraTripKm, offer.TripDistanceKm);
+        intent.PutExtra(MotoOverlayService.ExtraMinutes, offer.EstimatedMinutes);
 
         StartForegroundService(intent);
     }

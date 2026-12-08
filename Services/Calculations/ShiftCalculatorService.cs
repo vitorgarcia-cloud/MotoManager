@@ -258,9 +258,9 @@ public class ShiftCalculatorService
     }
 
     /// <summary>
-    /// Verde: ambas as métricas >= ótima (ou R$/KM >= ótima quando tempo não informado).
-    /// Vermelho: qualquer métrica < mínima.
-    /// Amarelo: entre mínima e ótima.
+    /// Verde: ambas as métricas maiores ou iguais à meta ótima (ou R$/KM maior ou igual à ótima quando tempo não informado).
+    /// Vermelho: qualquer métrica abaixo da meta mínima.
+    /// Amarelo: entre a meta mínima e a meta ótima.
     /// </summary>
     public TrafficLightStatus EvaluateTrafficLight(decimal revenuePerKm, decimal revenuePerHour, TrafficLightGoals goals)
     {

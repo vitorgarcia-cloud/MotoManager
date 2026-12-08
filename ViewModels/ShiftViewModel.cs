@@ -191,20 +191,20 @@ public partial class ShiftViewModel : BaseViewModel
     {
         if (SelectedMotorcycle is null)
         {
-            await Shell.Current.DisplayAlert("Atenção", "Cadastre ou selecione uma moto antes de iniciar o turno.", "OK");
+            await Shell.Current.DisplayAlertAsync("Atenção", "Cadastre ou selecione uma moto antes de iniciar o turno.", "OK");
             return;
         }
 
         if (!TryParseFlexibleDouble(StartOdometerInput, out var startKm) || startKm < 0d)
         {
-            await Shell.Current.DisplayAlert("KM Inicial Inválido", "Informe o odômetro inicial válido (ex.: 15420).", "OK");
+            await Shell.Current.DisplayAlertAsync("KM Inicial Inválido", "Informe o odômetro inicial válido (ex.: 15420).", "OK");
             return;
         }
 
         var existingOpen = await _shiftRepo.GetOpenShiftAsync();
         if (existingOpen is not null)
         {
-            await Shell.Current.DisplayAlert("Turno já aberto", "Feche o turno em andamento antes de abrir um novo.", "OK");
+            await Shell.Current.DisplayAlertAsync("Turno já aberto", "Feche o turno em andamento antes de abrir um novo.", "OK");
             return;
         }
 
@@ -234,7 +234,7 @@ public partial class ShiftViewModel : BaseViewModel
 
         if (!TryParseFlexibleDouble(EndOdometerInput, out var endKm) || endKm < CurrentShift.StartOdometer)
         {
-            await Shell.Current.DisplayAlert(
+            await Shell.Current.DisplayAlertAsync(
                 "KM Final Inválido",
                 $"O KM final deve ser maior ou igual ao KM inicial ({CurrentShift.StartOdometer:F1}).",
                 "OK");
@@ -243,7 +243,7 @@ public partial class ShiftViewModel : BaseViewModel
 
         if (!TryParseFlexibleDecimal(GrossRevenueInput, out var revenue) || revenue < 0m)
         {
-            await Shell.Current.DisplayAlert("Valor Inválido", "Informe o valor total faturado no turno.", "OK");
+            await Shell.Current.DisplayAlertAsync("Valor Inválido", "Informe o valor total faturado no turno.", "OK");
             return;
         }
 

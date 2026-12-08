@@ -16,6 +16,7 @@ using MotoManager.Data.Repositories;
 using MotoManager.Models;
 using MotoManager.Services;
 using MotoManager.Services.Calculations;
+using Button = Android.Widget.Button;
 using Color = Android.Graphics.Color;
 using View = Android.Views.View;
 
@@ -117,14 +118,18 @@ public class OverlayService : Service
                 PendingIntentFlags.Immutable | PendingIntentFlags.UpdateCurrent);
         }
 
-        var notification = new NotificationCompat.Builder(this, ChannelId)
-            .SetContentTitle("MotoManager ativo")
-            .SetContentText("MotoManager ativo — aguardando chamadas")
-            .SetSmallIcon(global::Android.Resource.Drawable.IcDialogInfo)
-            .SetOngoing(true)
-            .SetPriority(NotificationCompat.PriorityLow)
-            .SetContentIntent(pendingIntent)
-            .Build();
+        var builder = new NotificationCompat.Builder(this, ChannelId);
+        builder.SetContentTitle("MotoManager ativo");
+        builder.SetContentText("MotoManager ativo — aguardando chamadas");
+        builder.SetSmallIcon(global::Android.Resource.Drawable.IcDialogInfo);
+        builder.SetOngoing(true);
+        builder.SetPriority(NotificationCompat.PriorityLow);
+        if (pendingIntent is not null)
+        {
+            builder.SetContentIntent(pendingIntent);
+        }
+
+        var notification = builder.Build()!;
 
         if (OperatingSystem.IsAndroidVersionAtLeast(34))
         {
