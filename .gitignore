@@ -1,0 +1,22 @@
+# .NET / MAUI / Visual Studio
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.DotSettings.user
+AppPackages/
+BundleArtifacts/
+Package.StoreAssociation.xml
+
+# Android Keystores & Builds
+*.keystore
+*.jks
+*.apk
+*.aab
+
+# OS / Misc
+.DS_Store
+Thumbs.db

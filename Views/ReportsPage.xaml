@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="MotoManager.Views.ReportsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:MotoManager.Models"
+    xmlns:vm="clr-namespace:MotoManager.ViewModels"
+    x:DataType="vm:ReportsViewModel"
+    Shell.NavBarIsVisible="False">
+
+    <ScrollView Padding="16">
+        <VerticalStackLayout Spacing="16" Padding="0,0,0,28">
+
+            <Label Text="Relatórios" FontSize="22" FontAttributes="Bold" />
+
+            <!-- Seletor Semanal | Mensal -->
+            <Border Style="{StaticResource CardStyle}" Padding="6">
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="6">
+                    <Button Grid.Column="0"
+                            Text="Semanal"
+                            Command="{Binding SelectWeeklyCommand}"
+                            Style="{StaticResource PillButton}">
+                        <Button.Triggers>
+                            <DataTrigger TargetType="Button" Binding="{Binding IsWeeklyMode}" Value="True">
+                                <Setter Property="BackgroundColor" Value="{StaticResource AccentPrimary}" />
+                                <Setter Property="TextColor" Value="#08120E" />
+                            </DataTrigger>
+                        </Button.Triggers>
+                    </Button>
+
+                    <Button Grid.Column="1"
+                            Text="Mensal"
+                            Command="{Binding SelectMonthlyCommand}"
+                            Style="{StaticResource PillButton}">
+                        <Button.Triggers>
+                            <DataTrigger TargetType="Button" Binding="{Binding IsMonthlyMode}" Value="True">
+                                <Setter Property="BackgroundColor" Value="{StaticResource AccentPrimary}" />
+                                <Setter Property="TextColor" Value="#08120E" />
+                            </DataTrigger>
+                        </Button.Triggers>
+                    </Button>
+                </Grid>
+            </Border>
+
+            <!-- Navegação entre períodos -->
+            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                <Button Grid.Column="0"
+                        Text="‹"
+                        FontSize="20"
+                        WidthRequest="44"
+                        Command="{Binding PreviousPeriodCommand}"
+                        Style="{StaticResource SecondaryButton}" />
+                <Label Grid.Column="1"
+                       Text="{Binding PeriodLabel}"
+                       FontSize="14"
+                       FontAttributes="Bold"
+                       HorizontalTextAlignment="Center"
+                       VerticalTextAlignment="Center" />
+                <Button Grid.Column="2"
+                        Text="›"
+                        FontSize="20"
+                        WidthRequest="44"
+                        Command="{Binding NextPeriodCommand}"
+                        Style="{StaticResource SecondaryButton}" />
+            </Grid>
+
+            <!-- Card Principal: Lucro Líquido Real (com Abastecimentos Reais) -->
+            <Border Style="{StaticResource HighlightCardStyle}">
+                <VerticalStackLayout Spacing="12">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Grid.Column="0" Text="LUCRO LÍQUIDO REAL" Style="{StaticResource KpiTitleLabel}" />
+                        <Label Grid.Column="1" Text="Base: Abastecimentos" FontSize="11" TextColor="{StaticResource TextMuted}" />
+                    </Grid>
+
+                    <Label Text="{Binding NetProfit, Converter={StaticResource CurrencyBrlConverter}}"
+                           Style="{StaticResource HeroKpiLabel}"
+                           TextColor="{Binding NetProfit, Converter={StaticResource DecimalSignToColorConverter}}" />
+
+                    <BoxView HeightRequest="1" Color="{StaticResource BorderSubtle}" />
+
+                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" RowSpacing="10" ColumnSpacing="12">
+                        <VerticalStackLayout Grid.Row="0" Grid.Column="0" Spacing="2">
+                            <Label Text="Faturamento Bruto" FontSize="11" TextColor="{StaticResource TextMuted}" />
+                            <Label Text="{Binding GrossRevenue, Converter={StaticResource CurrencyBrlConverter}}" FontSize="15" FontAttributes="Bold" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Row="0" Grid.Column="1" Spacing="2">
+                            <Label Text="Gorjetas" FontSize="11" TextColor="{StaticResource TextMuted}" />
+                            <Label Text="{Binding TotalTips, Converter={StaticResource CurrencyBrlConverter}}" FontSize="15" FontAttributes="Bold" TextColor="{StaticResource TrafficGreen}" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Row="1" Grid.Column="0" Spacing="2">
+                            <Label Text="Combustível Real (Posto)" FontSize="11" TextColor="{StaticResource TextMuted}" />
+                            <Label Text="{Binding RealFuelCost, Converter={StaticResource CurrencyBrlConverter}}" FontSize="15" FontAttributes="Bold" TextColor="{StaticResource TrafficYellow}" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Row="1" Grid.Column="1" Spacing="2">
+                            <Label Text="Outros Custos" FontSize="11" TextColor="{StaticResource TextMuted}" />
+                            <Label Text="{Binding OtherExpenses, Converter={StaticResource CurrencyBrlConverter}}" FontSize="15" FontAttributes="Bold" TextColor="{StaticResource TrafficRed}" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Médias Consolidadas do Período -->
+            <Border Style="{StaticResource CardStyle}">
+                <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" RowSpacing="12" ColumnSpacing="12">
+                    <VerticalStackLayout Grid.Row="0" Grid.Column="0" Spacing="2">
+                        <Label Text="R$/KM MÉDIO" Style="{StaticResource KpiTitleLabel}" />
+                        <Label Text="{Binding AvgRevenuePerKm, Converter={StaticResource CurrencyBrlConverter}}" Style="{StaticResource KpiValueLabel}" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Row="0" Grid.Column="1" Spacing="2">
+                        <Label Text="R$/H MÉDIO" Style="{StaticResource KpiTitleLabel}" />
+                        <Label Text="{Binding AvgRevenuePerHour, Converter={StaticResource CurrencyBrlConverter}}" Style="{StaticResource KpiValueLabel}" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Row="1" Grid.Column="0" Spacing="2">
+                        <Label Text="TOTAL KM-RODADO" Style="{StaticResource KpiTitleLabel}" />
+                        <Label Text="{Binding TotalKmDriven, StringFormat='{0:F1} km'}" FontSize="16" FontAttributes="Bold" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Row="1" Grid.Column="1" Spacing="2">
+                        <Label Text="TOTAL HORAS" Style="{StaticResource KpiTitleLabel}" />
+                        <Label Text="{Binding TotalWorkedHoursText}" FontSize="16" FontAttributes="Bold" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <!-- Lista de Turnos Encerrados -->
+            <Label Text="{Binding ShiftCount, StringFormat='Turnos Encerrados ({0})'}" Style="{StaticResource SectionHeaderLabel}" />
+
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding ClosedShifts}" Spacing="10">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="models:ShiftDisplayItem">
+                        <Border Style="{StaticResource CardStyle}" Padding="14">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ReportsViewModel}}, Path=OpenShiftDetailCommand}"
+                                    CommandParameter="{Binding .}" />
+                            </Border.GestureRecognizers>
+
+                            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="4" ColumnSpacing="10">
+                                <Label Grid.Row="0" Grid.Column="0" FontSize="14" FontAttributes="Bold">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="{Binding StartDate, StringFormat='{0:dd/MM}'}" />
+                                            <Span Text=" • " />
+                                            <Span Text="{Binding MotorcycleName}" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+
+                                <Label Grid.Row="0" Grid.Column="1"
+                                       Text="{Binding GrossRevenue, Converter={StaticResource CurrencyBrlConverter}}"
+                                       FontSize="15"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource TrafficGreen}"
+                                       HorizontalTextAlignment="End" />
+
+                                <Label Grid.Row="1" Grid.Column="0" Style="{StaticResource CaptionLabel}">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="{Binding TimeRangeText}" />
+                                            <Span Text=" (" />
+                                            <Span Text="{Binding WorkedHoursText}" />
+                                            <Span Text=")" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+
+                                <Label Grid.Row="1" Grid.Column="1"
+                                       Text="{Binding KmDriven, StringFormat='{0:F1} km'}"
+                                       Style="{StaticResource CaptionLabel}"
+                                       HorizontalTextAlignment="End" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+                <BindableLayout.EmptyView>
+                    <Border Style="{StaticResource CardStyle}">
+                        <Label Text="Nenhum turno encerrado neste período." Style="{StaticResource CaptionLabel}" />
+                    </Border>
+                </BindableLayout.EmptyView>
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

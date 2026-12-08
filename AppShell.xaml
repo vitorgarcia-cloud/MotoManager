@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="MotoManager.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:MotoManager.Views"
+    Shell.FlyoutBehavior="Disabled"
+    Title="MotoManager">
+
+    <TabBar>
+        <ShellContent
+            Title="Início"
+            Icon="tab_home.png"
+            Route="DashboardPage"
+            ContentTemplate="{DataTemplate views:DashboardPage}" />
+
+        <ShellContent
+            Title="Combustível"
+            Icon="tab_fuel.png"
+            Route="FuelPage"
+            ContentTemplate="{DataTemplate views:FuelPage}" />
+
+        <ShellContent
+            Title="Gorjetas"
+            Icon="tab_tips.png"
+            Route="TipsPage"
+            ContentTemplate="{DataTemplate views:TipsPage}" />
+
+        <ShellContent
+            Title="Relatórios"
+            Icon="tab_reports.png"
+            Route="ReportsPage"
+            ContentTemplate="{DataTemplate views:ReportsPage}" />
+
+        <ShellContent
+            Title="Ajustes"
+            Icon="tab_settings.png"
+            Route="SettingsPage"
+            ContentTemplate="{DataTemplate views:SettingsPage}" />
+    </TabBar>
+
+</Shell>

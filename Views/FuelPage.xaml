@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="MotoManager.Views.FuelPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:MotoManager.Models"
+    xmlns:vm="clr-namespace:MotoManager.ViewModels"
+    x:DataType="vm:FuelViewModel"
+    Shell.NavBarIsVisible="False">
+
+    <ScrollView Padding="16">
+        <VerticalStackLayout Spacing="16" Padding="0,0,0,28">
+
+            <Label Text="Combustível" FontSize="22" FontAttributes="Bold" />
+
+            <!-- Filtro de Moto e Data -->
+            <Border Style="{StaticResource CardStyle}" Padding="14">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                    <VerticalStackLayout Grid.Column="0" Spacing="4">
+                        <Label Text="Moto" FontSize="11" TextColor="{StaticResource TextMuted}" />
+                        <Picker ItemsSource="{Binding Motorcycles}"
+                                ItemDisplayBinding="{Binding DisplayName}"
+                                SelectedItem="{Binding SelectedMotorcycle}" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="1" Spacing="4">
+                        <Label Text="Data" FontSize="11" TextColor="{StaticResource TextMuted}" />
+                        <DatePicker Date="{Binding SelectedDate}" Format="dd/MM/yyyy" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <!-- Card Principal: Gasto Diário Proporcional da Moto -->
+            <Border Style="{StaticResource HighlightCardStyle}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="GASTO DIÁRIO PROPORCIONAL DA MOTO" Style="{StaticResource KpiTitleLabel}" />
+                    <Label Text="{Binding DailyFuelCost, Converter={StaticResource CurrencyBrlConverter}}"
+                           Style="{StaticResource HeroKpiLabel}"
+                           TextColor="{StaticResource TrafficYellow}" />
+
+                    <BoxView HeightRequest="1" Color="{StaticResource BorderSubtle}" />
+
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                        <VerticalStackLayout Grid.Column="0" Spacing="2">
+                            <Label Text="KM Rodados" FontSize="11" TextColor="{StaticResource TextMuted}" />
+                            <Label Text="{Binding DailyKmDriven, StringFormat='{0:F1} km'}" FontSize="15" FontAttributes="Bold" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1" Spacing="2">
+                            <Label Text="Consumo" FontSize="11" TextColor="{StaticResource TextMuted}" />
+                            <Label Text="{Binding SelectedMotoAvgKmPerLiter, StringFormat='{0:F1} km/L'}" FontSize="15" FontAttributes="Bold" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="2" Spacing="2">
+                            <Label Text="Litros Est." FontSize="11" TextColor="{StaticResource TextMuted}" />
+                            <Label Text="{Binding DailyEstimatedLiters, StringFormat='{0:F2} L'}" FontSize="15" FontAttributes="Bold" />
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <Label Text="{Binding SelectedMotoPricePerLiter, StringFormat='Preço de referência atual: R$ {0:F2}/L (atualizado a cada abastecimento)'}"
+                           Style="{StaticResource CaptionLabel}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Botão Registrar Abastecimento no Posto -->
+            <Button Text="Registrar Abastecimento (Posto)"
+                    Command="{Binding ToggleRefillFormCommand}"
+                    Style="{StaticResource PrimaryButton}" />
+
+            <!-- Formulário de Abastecimento -->
+            <Border Style="{StaticResource CardStyle}" IsVisible="{Binding IsRefillFormVisible}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Novo Abastecimento no Posto" Style="{StaticResource SectionHeaderLabel}" />
+
+                    <Label Text="Data" Style="{StaticResource KpiTitleLabel}" />
+                    <DatePicker Date="{Binding RefillDate}" Format="dd/MM/yyyy" />
+
+                    <Label Text="Valor Total Pago (R$)" Style="{StaticResource KpiTitleLabel}" />
+                    <Entry Text="{Binding RefillTotalPaidInput}" Placeholder="Ex.: 55,00" Keyboard="Numeric" />
+
+                    <Label Text="Preço por Litro (R$/L)" Style="{StaticResource KpiTitleLabel}" />
+                    <Entry Text="{Binding RefillPricePerLiterInput}" Placeholder="Ex.: 6,09" Keyboard="Numeric" />
+
+                    <Label Text="{Binding RefillCalculatedLiters, StringFormat='Litros calculados: {0:F2} L'}"
+                           FontSize="13"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource TrafficGreen}" />
+
+                    <Label Text="Odômetro Atual (opcional)" Style="{StaticResource KpiTitleLabel}" />
+                    <Entry Text="{Binding RefillOdometerInput}" Placeholder="Ex.: 24800" Keyboard="Numeric" />
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,4,0,0">
+                        <Button Grid.Column="0" Text="Cancelar" Command="{Binding ToggleRefillFormCommand}" Style="{StaticResource SecondaryButton}" />
+                        <Button Grid.Column="1" Text="Salvar Posto" Command="{Binding SaveRefillCommand}" Style="{StaticResource PrimaryButton}" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Histórico Diário Proporcional -->
+            <Label Text="Consumo Diário da Moto (Últimos 14 dias)" Style="{StaticResource SectionHeaderLabel}" />
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding DailyHistory}" Spacing="10">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="models:DailyFuelConsumptionItem">
+                        <Border Style="{StaticResource CardStyle}" Padding="14">
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                                <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                    <Label Text="{Binding Date, StringFormat='{0:dd/MM/yyyy}'}" FontSize="14" FontAttributes="Bold" />
+                                    <Label Style="{StaticResource CaptionLabel}">
+                                        <Label.FormattedText>
+                                            <FormattedString>
+                                                <Span Text="{Binding KmDriven, StringFormat='{0:F1} km'}" />
+                                                <Span Text=" • " />
+                                                <Span Text="{Binding EstimatedLiters, StringFormat='{0:F2} L est.'}" />
+                                            </FormattedString>
+                                        </Label.FormattedText>
+                                    </Label>
+                                </VerticalStackLayout>
+                                <Label Grid.Column="1"
+                                       Text="{Binding EstimatedCost, Converter={StaticResource CurrencyBrlConverter}}"
+                                       FontSize="15"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource TrafficYellow}"
+                                       VerticalOptions="Center" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+                <BindableLayout.EmptyView>
+                    <Border Style="{StaticResource CardStyle}">
+                        <Label Text="Sem turnos fechados recentemente para esta moto." Style="{StaticResource CaptionLabel}" />
+                    </Border>
+                </BindableLayout.EmptyView>
+            </VerticalStackLayout>
+
+            <!-- Abastecimentos Reais no Posto -->
+            <Label Text="Abastecimentos Registrados (Posto)" Style="{StaticResource SectionHeaderLabel}" />
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding RecentRefills}" Spacing="10">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="models:FuelRefill">
+                        <Border Style="{StaticResource CardStyle}" Padding="14">
+                            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10">
+                                <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                    <Label Text="{Binding Date, StringFormat='{0:dd/MM/yyyy}'}" FontSize="14" FontAttributes="Bold" />
+                                    <Label Style="{StaticResource CaptionLabel}">
+                                        <Label.FormattedText>
+                                            <FormattedString>
+                                                <Span Text="{Binding Liters, StringFormat='{0:F2} L'}" />
+                                                <Span Text=" • " />
+                                                <Span Text="{Binding PricePerLiter, StringFormat='R$ {0:F2}/L'}" />
+                                            </FormattedString>
+                                        </Label.FormattedText>
+                                    </Label>
+                                </VerticalStackLayout>
+
+                                <Label Grid.Column="1"
+                                       Text="{Binding TotalPaid, Converter={StaticResource CurrencyBrlConverter}}"
+                                       FontSize="15"
+                                       FontAttributes="Bold"
+                                       VerticalOptions="Center" />
+
+                                <Button Grid.Column="2"
+                                        Text="Excluir"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:FuelViewModel}}, Path=DeleteRefillCommand}"
+                                        CommandParameter="{Binding .}"
+                                        Style="{StaticResource PillButton}"
+                                        TextColor="{StaticResource TrafficRed}"
+                                        HeightRequest="34"
+                                        Padding="10,0" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+                <BindableLayout.EmptyView>
+                    <Border Style="{StaticResource CardStyle}">
+                        <Label Text="Nenhum abastecimento no posto registrado para esta moto." Style="{StaticResource CaptionLabel}" />
+                    </Border>
+                </BindableLayout.EmptyView>
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

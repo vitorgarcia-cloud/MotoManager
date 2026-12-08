@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="MotoManager.Views.TipsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:MotoManager.Models"
+    xmlns:vm="clr-namespace:MotoManager.ViewModels"
+    x:DataType="vm:TipsViewModel"
+    Shell.NavBarIsVisible="False">
+
+    <ScrollView Padding="16">
+        <VerticalStackLayout Spacing="16" Padding="0,0,0,28">
+
+            <Label Text="Gorjetas" FontSize="22" FontAttributes="Bold" />
+
+            <!-- Totais Hoje e Mês -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Border Grid.Column="0" Style="{StaticResource HighlightCardStyle}">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="HOJE" Style="{StaticResource KpiTitleLabel}" />
+                        <Label Text="{Binding TodayTotal, Converter={StaticResource CurrencyBrlConverter}}"
+                               Style="{StaticResource KpiValueLabel}"
+                               TextColor="{StaticResource TrafficGreen}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Column="1" Style="{StaticResource HighlightCardStyle}">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="ESTE MÊS" Style="{StaticResource KpiTitleLabel}" />
+                        <Label Text="{Binding MonthTotal, Converter={StaticResource CurrencyBrlConverter}}"
+                               Style="{StaticResource KpiValueLabel}"
+                               TextColor="{StaticResource TextPrimary}" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <Button Text="+ Adicionar Gorjeta"
+                    Command="{Binding OpenNewTipFormCommand}"
+                    Style="{StaticResource PrimaryButton}" />
+
+            <!-- Formulário de Gorjeta -->
+            <Border Style="{StaticResource CardStyle}" IsVisible="{Binding IsFormVisible}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="{Binding FormTitle}" Style="{StaticResource SectionHeaderLabel}" />
+
+                    <Label Text="Valor (R$)" Style="{StaticResource KpiTitleLabel}" />
+                    <Entry Text="{Binding AmountInput}" Placeholder="Ex.: 10,00" Keyboard="Numeric" />
+
+                    <Label Text="Forma de Pagamento" Style="{StaticResource KpiTitleLabel}" />
+                    <Picker ItemsSource="{Binding PaymentMethods}" SelectedItem="{Binding SelectedPaymentMethod}" />
+
+                    <Label Text="Data" Style="{StaticResource KpiTitleLabel}" />
+                    <DatePicker Date="{Binding TipDate}" Format="dd/MM/yyyy" />
+
+                    <Label Text="Observação (opcional)" Style="{StaticResource KpiTitleLabel}" />
+                    <Entry Text="{Binding NotesInput}" Placeholder="Ex.: Entrega restaurante centro" />
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,4,0,0">
+                        <Button Grid.Column="0" Text="Cancelar" Command="{Binding CancelFormCommand}" Style="{StaticResource SecondaryButton}" />
+                        <Button Grid.Column="1" Text="Salvar" Command="{Binding SaveTipCommand}" Style="{StaticResource PrimaryButton}" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Lista de Gorjetas do Mês -->
+            <Label Text="Gorjetas do Mês" Style="{StaticResource SectionHeaderLabel}" />
+
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Tips}" Spacing="10">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="models:Tip">
+                        <Border Style="{StaticResource CardStyle}" Padding="14">
+                            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="8" ColumnSpacing="10">
+                                <VerticalStackLayout Grid.Row="0" Grid.Column="0" Spacing="2">
+                                    <HorizontalStackLayout Spacing="8">
+                                        <Label Text="{Binding PaymentMethod}" FontSize="14" FontAttributes="Bold" />
+                                        <Label Text="{Binding Date, StringFormat='{0:dd/MM/yyyy}'}" Style="{StaticResource CaptionLabel}" VerticalOptions="Center" />
+                                    </HorizontalStackLayout>
+                                    <Label Text="{Binding Notes}"
+                                           Style="{StaticResource CaptionLabel}"
+                                           IsVisible="{Binding Notes, Converter={StaticResource StringNotNullOrEmptyConverter}}" />
+                                </VerticalStackLayout>
+
+                                <Label Grid.Row="0" Grid.Column="1"
+                                       Text="{Binding Amount, Converter={StaticResource CurrencyBrlConverter}}"
+                                       FontSize="16"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource TrafficGreen}"
+                                       VerticalOptions="Center" />
+
+                                <HorizontalStackLayout Grid.Row="1" Grid.ColumnSpan="2" Spacing="8" HorizontalOptions="End">
+                                    <Button Text="Editar"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:TipsViewModel}}, Path=EditTipCommand}"
+                                            CommandParameter="{Binding .}"
+                                            Style="{StaticResource PillButton}"
+                                            HeightRequest="34" />
+                                    <Button Text="Excluir"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:TipsViewModel}}, Path=DeleteTipCommand}"
+                                            CommandParameter="{Binding .}"
+                                            Style="{StaticResource PillButton}"
+                                            TextColor="{StaticResource TrafficRed}"
+                                            HeightRequest="34" />
+                                </HorizontalStackLayout>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+                <BindableLayout.EmptyView>
+                    <Border Style="{StaticResource CardStyle}">
+                        <Label Text="Nenhuma gorjeta registrada neste mês." Style="{StaticResource CaptionLabel}" />
+                    </Border>
+                </BindableLayout.EmptyView>
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

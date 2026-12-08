@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MotoManager</string>
+    <string name="accessibility_service_description">Lê ofertas de corrida na tela dos aplicativos Uber, 99 e inDrive para exibir métricas instantâneas (R$/KM e R$/H) antes do aceite. Nenhum dado sai do seu aparelho.</string>
+</resources>
