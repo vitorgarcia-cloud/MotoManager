@@ -8,6 +8,10 @@ public partial class App : Application
 
         // Dark Mode Nativo Obrigatório em todo o aplicativo e diálogos do sistema
         UserAppTheme = AppTheme.Dark;
-        MainPage = new AppShell();
+    }
+
+    protected override Window CreateWindow(IActivationState? activationState)
+    {
+        return new Window(new AppShell());
     }
 }
