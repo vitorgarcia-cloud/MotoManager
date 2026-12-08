@@ -275,9 +275,9 @@ public class OverlayService : Service
         var closeBtn = new Button(this)
         {
             Text = "Fechar",
-            TextSize = 12f,
-            AllCaps = false
+            TextSize = 12f
         };
+        closeBtn.SetAllCaps(false);
         closeBtn.SetTextColor(Color.ParseColor("#9CA3AF"));
         closeBtn.Background = CreateRoundedDrawable(Color.ParseColor("#202632"), Color.ParseColor("#262D3B"), Dp(1), Dp(12));
         closeBtn.Click += (_, _) => RemoveOverlayView();
@@ -285,9 +285,9 @@ public class OverlayService : Service
         var registerBtn = new Button(this)
         {
             Text = "Registrar Corrida",
-            TextSize = 12f,
-            AllCaps = false
+            TextSize = 12f
         };
+        registerBtn.SetAllCaps(false);
         registerBtn.SetTextColor(Color.ParseColor("#08120E"));
         registerBtn.SetTypeface(Typeface.DefaultBold, TypefaceStyle.Bold);
         registerBtn.Background = CreateRoundedDrawable(trafficColor, trafficColor, 0, Dp(12));

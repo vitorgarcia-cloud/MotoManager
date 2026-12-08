@@ -17,7 +17,6 @@
                     <VerticalStackLayout Spacing="14">
                         <Label Text="Selecione a Moto" Style="{StaticResource KpiTitleLabel}" />
                         <Picker ItemsSource="{Binding Motorcycles}"
-                                ItemDisplayBinding="{Binding DisplayName}"
                                 SelectedItem="{Binding SelectedMotorcycle}" />
 
                         <Label Text="KM-INICIAL (Odômetro)" Style="{StaticResource KpiTitleLabel}" />

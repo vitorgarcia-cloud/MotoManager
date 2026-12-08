@@ -36,7 +36,6 @@
                                VerticalOptions="Center" />
                         <Picker Grid.Column="1"
                                 ItemsSource="{Binding Motorcycles}"
-                                ItemDisplayBinding="{Binding DisplayName}"
                                 SelectedItem="{Binding SelectedMotorcycle}"
                                 HorizontalOptions="Fill" />
                     </Grid>

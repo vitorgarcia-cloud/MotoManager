@@ -34,4 +34,9 @@ public class Motorcycle
 
     [Ignore]
     public string DisplayName => string.IsNullOrWhiteSpace(Plate) ? Name : $"{Name} ({Plate})";
+
+    /// <summary>
+    /// Usado pelos Pickers para exibir o nome da moto.
+    /// </summary>
+    public override string ToString() => DisplayName;
 }

@@ -19,7 +19,6 @@
                     <VerticalStackLayout Grid.Column="0" Spacing="4">
                         <Label Text="Moto" FontSize="11" TextColor="{StaticResource TextMuted}" />
                         <Picker ItemsSource="{Binding Motorcycles}"
-                                ItemDisplayBinding="{Binding DisplayName}"
                                 SelectedItem="{Binding SelectedMotorcycle}" />
                     </VerticalStackLayout>
                     <VerticalStackLayout Grid.Column="1" Spacing="4">
